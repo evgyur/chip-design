@@ -35,11 +35,12 @@ console.log('641 supported counts checked');
     def test_route_and_rights_contract(self):
         body = (ROOT / 'SKILL.md').read_text()
         def validate(text):
-            return all(needle in text for needle in ['`/design sphere`', 'references/media-sphere.md', 'templates/media-sphere.js', 'installing this mode does not deploy'])
+            return all(needle in text for needle in ['`/design sphere`', 'references/media-sphere.md', 'scripts/extract-original-sphere.py', 'Preserve pointer-follow without dragging', 'Only explicit `/design sphere-lite`', 'installing this mode does not deploy'])
         self.assertTrue(validate(body))
         self.assertFalse(validate(body.replace('references/media-sphere.md', 'missing-mode.md')))
         guide = (ROOT / 'references/media-sphere.md').read_text()
-        for needle in ['No explicit redistribution license', 'not a byte-for-byte clone', 'reduced-motion', 'destroy()', 'external HTTP(S) blocked']:
+        self.assertFalse(validate(body.replace('Preserve pointer-follow without dragging', 'Cosmetic rotation only')))
+        for needle in ['no explicit redistribution license', 'not a byte-for-byte clone', 'reduced-motion', 'destroy()', 'external HTTP(S) blocked', 'whole original inline JavaScript', 'connected extraction, not an offline asset mirror']:
             self.assertIn(needle, guide)
         for name in ['media-sphere.js','media-sphere.css','media-sphere-demo.html','media-sphere.LICENSE']:
             self.assertTrue((ROOT / 'templates' / name).is_file())
@@ -50,6 +51,46 @@ console.log('641 supported counts checked');
         builder = importlib.util.module_from_spec(spec); spec.loader.exec_module(builder)
         self.assertTrue(builder.artwork(0).startswith('data:image/svg+xml;base64,'))
         self.assertEqual(len({builder.artwork(i) for i in range(48)}), 48)
+
+
+class OriginalExtractionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location('original_sphere', ROOT / 'scripts/extract-original-sphere.py')
+        assert spec is not None and spec.loader is not None
+        cls.extractor = importlib.util.module_from_spec(spec); spec.loader.exec_module(cls.extractor)
+
+    def fixture(self):
+        # Structural synthetic test fixture, never a delivered sphere implementation.
+        app = self.extractor.APP_MARKER + ';\n' + '\n'.join([
+            'function frameMap(){}', 'function illuminate(){}', "addEventListener('pointermove',()=>{});",
+            'function moveCamera(){}', 'const surfaceData={};', 'function globePoint(){}', 'function updateHover(){}'])
+        return '<!doctype html><html data-personal><head><style>body{color:red}</style></head><body><script id="manifest" type="application/json">[{"id":"01a"}]</script><script>'+app+'</script><script>window.__CF$cv$params={};</script></body></html>'
+
+    def test_exact_engine_manifest_css(self):
+        source = self.fixture()
+        output, receipt = self.extractor.extract(source, 'https://example.test/')
+        self.assertEqual(self.extractor.inspect(source), self.extractor.inspect(output))
+        self.assertTrue(receipt['whole_engine_unchanged'])
+        self.assertEqual(receipt['cards'], 1)
+        self.assertNotIn('window.__CF$cv$params', output)
+        self.assertNotIn('data-personal', output)
+        self.assertIn('<base href="https://example.test/">', output)
+        self.assertIn('network required', receipt['media'])
+
+    def test_incomplete_engine_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'Incomplete original engine'):
+            self.extractor.extract(self.fixture().replace('function illuminate(){}',''), 'https://example.test/')
+
+    def test_duplicate_manifest_ids_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            self.extractor.inspect(self.fixture().replace('[{"id":"01a"}]','[{"id":"01a"},{"id":"01a"}]'))
+
+    def test_existing_base_and_credential_url_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'existing base'):
+            self.extractor.extract(self.fixture().replace('<head>','<head><base href="https://bad.test/">'), 'https://example.test/')
+        with self.assertRaisesRegex(ValueError, 'credential-free'):
+            self.extractor.extract(self.fixture(), 'https://user:pass@example.test/')
 
 if __name__ == '__main__':
     unittest.main()

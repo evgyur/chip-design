@@ -33,7 +33,7 @@ Hallmark, Elaya, Unslop and Shaw are external specialist skills, **not bundled o
 
 ## Spherical media gallery
 
-For `/design sphere`, `/design шар`, `/design media-sphere` or a spherical portfolio/media wall, read [Media sphere mode](references/media-sphere.md), then the actual `templates/media-sphere.js` and `templates/media-sphere.css`. Use the original dependency-free component and its standalone offline demo; preserve brand/content and the assigned application owner. The recovered public reference is not licensed for redistribution: our CSS3D adaptation is not the upstream curved WebGL/video-atlas engine. Require rendered desktop/mobile, input, reduced-motion and cleanup checks before claiming implementation; installing this mode does not deploy an application.
+For `/design sphere`, `/design шар`, `/design media-sphere` or an explicit request for the C++ 3D Styles sphere, read [Media sphere mode](references/media-sphere.md) and consume the complete recovered original engine through `scripts/extract-original-sphere.py`. Preserve pointer-follow without dragging and the original large hover preview; do not substitute the old CSS3D approximation. Keep upstream source/media private, verify the actual delivered HTML and disclose its original-origin media dependency. Only explicit `/design sphere-lite` requests use `templates/media-sphere.js` and `templates/media-sphere.css`; installing this mode does not deploy an application.
 
 ## Motion reference collection
 

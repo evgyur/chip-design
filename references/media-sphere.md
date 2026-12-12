@@ -1,47 +1,39 @@
-# Spherical media gallery — `/design sphere`
+# Original spherical media engine — `/design sphere`
 
-Aliases: `/design sphere`, `/design шар`, `/design media-sphere`. Use for an interactive spherical wall of images, portfolio pieces, products or media. It is an optional presentation mode inside the existing design workflow, not a new brand, site generator, backend or renderer owner. Do not select it for an ordinary pricing/form/table task or a physical globe/map.
+Aliases: `/design sphere`, `/design шар`, `/design media-sphere`. Use for the original interactive spherical media wall from Peter Gostev's [C++ 3D Styles](https://cpp-3d-styles.petergostev.chatgpt.site/). This mode consumes the complete recovered original engine by default, not a visual reimplementation. It does not change the assigned project/runtime, redesign the host brand or deploy a site. Do not select it for an ordinary pricing/form/table task or a geographical globe/map.
 
-## Reference and rights
+## Exact-source contract
 
-Visual reference: Peter Gostev's [C++ 3D Styles](https://cpp-3d-styles.petergostev.chatgpt.site/). The observed page contains 630 media entries and an inline JavaScript renderer. The site name describes the media studies; the interactive sphere itself is browser JavaScript, not a C++ library.
+When the user asks to extract the source or preserve this sphere, use the whole original inline JavaScript, CSS, HTML interface and manifest. Do not replace it with a CSS3D approximation, tangent cards, a new motion engine or a screenshot. In particular preserve the pointermove-driven response without pressing a button, the deliberate hover dwell, spring lift and large video preview, curved surface projection, depth/shading, drag/inertia, zoom, shuffle, film atlas and native supported layouts. A passive auto-rotating gallery is not equivalent to pointer-follow, and a title tooltip or tiny scale effect is not the original hover enlargement.
 
-Observed source mechanics: latitude rings with longitude seats; perspective projection and back-side culling; per-card depth shading; a WebGL2 instanced 10×6 patch mesh so the pictures themselves curve; Canvas2D fallback; mild radial drift and spring response; pointer dragging, inertia and pinch/wheel zoom; texture arrays, bounded detail cache and video-atlas streaming. Source function names for subsequent reference inspection: `globeLayout`, `frameMap`, `basis`, `moveCamera`, `Surface`; shader helper `globePoint`. These are reference locators, not APIs of our component.
+The observed page has 630 entries. Its interactive sphere is JavaScript/WebGL2 with a Canvas2D fallback; C++ refers to the rendered studies, not the browser engine. Important source locators: `globeLayout`, `frameMap`, `ballStep`, `moveCamera`, `pointerUpdate`, `hoverAt`, `illuminate`, `updateHover`, `Surface`, vertex shader `globePoint`. Keep the original media/manifest structure when verifying parity; a generic three-field item list does not cover it.
 
-No explicit redistribution license was established for the upstream application or artwork. Public availability is not a license. Keep the recovered source private and separate from reusable/public packages; do not vendor its shader, application, manifest, clips or thumbnail atlases into a client's site without rights. The shipped component is an independently authored CSS3D adaptation of the visual idea, with original procedural demo imagery. It is not a byte-for-byte clone: the cards are planar tangent patches, not the upstream curved WebGL mesh; simultaneous video-atlas playback, search, bookmarking and the upstream's other layouts are not implemented. Do not call this exact visual or feature parity.
+## Recover and package
 
-## Consume the actual implementation
-
-Before implementing a sphere request, read `templates/media-sphere.js` and `templates/media-sphere.css`, not just this guide. Reuse these files within the assigned application and its native asset pipeline; do not rebuild another renderer from this description. Apply the project's approved tokens/content and preserve the primary Hallmark/brand authority. A mode-only request does not require redesigning a whole site or invoking a new landing strategy.
-
-```html
-<link rel="stylesheet" href="media-sphere.css">
-<div id="portfolio"></div>
-<script src="media-sphere.js"></script>
-<script>
-const gallery = MediaSphere.mount(document.getElementById('portfolio'), [
-  {title: 'Project title', image: '/assets/project.webp', href: '/projects/one'}
-], {label: 'Portfolio projects', onSelect(item, index) { /* optional host callback */ }});
-// SPA/component cleanup: gallery.destroy();
-</script>
-```
-
-API: `mount(host, items, options)` returns `pause()`, `play()`, `fit()`, `zoom(value)`, `getState()` and idempotent `destroy()`. Items: `title`, `image`, optional `href`. Selection opens a native dialog with a large image and optional real destination; no invented video playback or server interaction. Supply owned/licensed images and verified destinations, not sample assets from the reference. `onSelect` is a host integration point, not authorization for a protected action.
-
-Up to 640 items per instance; use a filtered subset plus a complete native list for larger datasets. Do not silently drop records. Smaller collections still work but are not visually equivalent to a dense sphere. Use a normal grid/list when spherical density is unhelpful. Standard DOM APIs insert labels as text; unsafe protocols and malformed URLs are rejected. Caller data/URLs must still follow the host's CSP, asset policy and access controls. Load remote images only when the project authorizes those recipients. No dependencies, CDN, tracking, paid API, build tool or new service is required by this component.
-
-CSS roles on `.media-sphere`: `--ms-bg`, `--ms-ink`, `--ms-accent`, `--ms-height`. Default sizing follows the host width and viewport height. Preserve contrast, focus outlines and stable controls. Drag rotates with release inertia; wheel/pinch zooms; hover shows the title and pauses idle camera rotation. Buttons: pause/play, zoom, fit and shuffle. Focus the stage for arrows, plus/minus, Home and Space. The separate complete item list provides keyboard/screen-reader selection without tabbing through off-screen cards. Reduced motion disables idle movement but preserves direct input; hidden pages stop scheduling frames. On SPA unmount call `destroy()` to release listeners, pointer state, observers, animation frames and modal state.
-
-## Demo and acceptance
-
-The checked-in `templates/media-sphere-demo.html` is standalone/offline and built from the same JS/CSS, not a second implementation. All artwork is synthetic original demo content, not a real portfolio. Rebuild after every module change:
+Use `scripts/extract-original-sphere.py` on a permitted complete HTML snapshot. It validates the original engine entrypoints and unique manifest IDs, preserves the application block, manifest and styles byte-for-byte, and records their SHA-256 values before/after. It adds the original asset base for relative URLs, removes only the unrelated Cloudflare edge challenge bootstrap, and selects the original browser-local bookmark mode by removing the source site's `data-personal` HTML flag. It does not invent an account API or reuse the source site's private account state.
 
 ```bash
-python3 scripts/build-sphere-demo.py --output templates/media-sphere-demo.html
+python3 scripts/extract-original-sphere.py \
+  --source /path/to/private/source.html \
+  --output /path/to/private/original-sphere.html \
+  --asset-base https://cpp-3d-styles.petergostev.chatgpt.site/
 python3 -m unittest discover -s scripts -p 'test_sphere.py' -v
-node --check templates/media-sphere.js
 ```
 
-For user delivery, attach the standalone HTML and a freshly rendered preview. Tell the user to download and open the HTML in a browser; Telegram's preview does not run it. Do not substitute a screenshot for the interactive artifact. A mode installation is not an application deployment.
+For this owner's retained reference, resolve `~/.hermes/design-resources/cpp-style-sphere/source.html`, `source-app.js` and `original-sphere.html` before downloading again. Keep populated original content outside the public source checkout and public reusable releases. If the private source is unavailable, fetch the exact authorized public URL and retain provenance; do not silently fall back to the old adaptation. The extractor and synthetic tests are portable; the upstream application/media are deliberately not committed here.
 
-Exercise the actual generated file with external HTTP(S) blocked. Inspect desktop and phone pixels, test drag without accidental selection, front-card picking/dialog/Escape, wheel and native touch pinch, keyboard controls, all-item list, shuffle, resize, reduced-motion idle-frame stop, empty data, unsafe labels/links and teardown. Compare the rendered result with the supplied reference and report differences honestly. Record emulation versus physical-device evidence separately; syntax/static tests are not browser acceptance. Close and verify only task-created tabs and stop task-owned capture/listener resources.
+The output contains the whole application code but is a connected extraction, not an offline asset mirror: its original images, film atlases, clips and source downloads still resolve to the original HTTPS origin. State this plainly at delivery. An HTML file or a source ZIP alone does not establish a complete offline mirror. If an offline result is requested, inventory and retrieve the actual reachable dependencies, verify their bytes/hashes, map URLs locally and exercise the result with external HTTP(S) blocked. Do not fake offline success by replacing missing media with placeholders. Keep third-party source rights separate from the owner's authorization for private recovery: no explicit redistribution license was established; public access is not a license to publish the upstream application or artwork in our public repository/client releases.
+
+## Integration boundary
+
+Read the recovered original application, not only this guide, before adapting its data for an assigned project. Preserve the host's approved content/brand, native build pipeline and security boundaries. Use a scoped module/asset boundary or a same-owner embedded original document when appropriate; do not transplant global event handlers and DOM selectors blindly into a host application. Changing the catalog or embedding it in a host requires a fresh original-behavior check. Installing this mode is not application deployment or a claim that arbitrary customer data already conforms to the manifest. Permission to inspect/extract the public UI does not grant account login, cloud bookmarks or public republishing.
+
+## Acceptance: test the actual delivered document
+
+Open the generated HTML natively in the existing admitted browser, not just the original live URL and not an iframe pointed at that URL. Inspect desktop and phone pixels and verify the full manifest count. Move the pointer across the canvas with no mouse button pressed; measure the original pointer response on both sides. Hold over an actual foreground tile without clicking; require the original focused item, spring lift, visibly enlarged dimensions and playing preview. Then move away and require dismissal. Exercise drag without accidental navigation, wheel zoom and resize; preserve the original reduced-motion handling. Hash equality/static tests supplement this behavior check, never replace it. Record Canvas2D versus WebGL2 and emulation versus physical-device evidence accurately.
+
+Capture a fresh screenshot and, for motion/fidelity feedback, a short real-browser recording showing pointer-follow and hover. A recording-only pointer dot may track actual pointer events; never ship it as application code. Close and verify only task-created tabs and capture resources. Deliver the actual HTML with a clear network-media note. Do not call a live-site redirect, source hash or a rewritten demo proof of a working extracted engine.
+
+## Legacy lightweight adaptation — explicit opt-in only
+
+`templates/media-sphere.js`, `templates/media-sphere.css`, `templates/media-sphere.LICENSE`, `scripts/build-sphere-demo.py` and `templates/media-sphere-demo.html` remain available only for an explicitly requested lightweight CSS3D adaptation, such as `/design sphere-lite`. Its synthetic offline demo and `MediaSphere.mount(...).destroy()` lifecycle are unchanged. It is not a byte-for-byte clone and is not the default `/design sphere` implementation. It lacks the original pointer-follow/large hover screening, curved WebGL mesh and streaming atlas. Do not hand it back as a repair for a user requesting the original. For this opt-in route only, external HTTP(S) blocked is the offline acceptance gate.
