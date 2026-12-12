@@ -31,6 +31,10 @@ Run `python3 scripts/verify-modules.py` to check source pins and cleanliness. Th
 
 Hallmark, Elaya, Unslop and Shaw are external specialist skills, **not bundled or automatically installed here**. Load them through the host's actual skill discovery. If absent, report the gap and use inspected local source guidance only where adequate; do not claim the missing method ran. Nothing here authorizes paid image/model helpers mentioned in external skills.
 
+## Spherical media gallery
+
+For `/design sphere`, `/design шар`, `/design media-sphere` or a spherical portfolio/media wall, read [Media sphere mode](references/media-sphere.md), then the actual `templates/media-sphere.js` and `templates/media-sphere.css`. Use the original dependency-free component and its standalone offline demo; preserve brand/content and the assigned application owner. The recovered public reference is not licensed for redistribution: our CSS3D adaptation is not the upstream curved WebGL/video-atlas engine. Require rendered desktop/mobile, input, reduced-motion and cleanup checks before claiming implementation; installing this mode does not deploy an application.
+
 ## Motion reference collection
 
 For interactive motion elements, load [DesignBookmark Motion](references/designbookmark-motion.md): complete local reference index and author-offered copy sources, plus pinned Kokonut UI/SmoothUI. Select a concrete element under the existing brand/visual owner; never execute or publish unreviewed snippets or mistake demo security/payment interactions for real effects. The local biweekly watch reports catalog additions, not code freshness or deployment.
